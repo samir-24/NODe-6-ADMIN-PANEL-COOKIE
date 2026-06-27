@@ -26,7 +26,7 @@ module.exports.signupPage = (req, res) => {
         console.log(err);
     }
 }
-    
+
 module.exports.registerPage = async (req, res) => {
     try {
         let checkEmail = await Admin.findOne({
@@ -92,7 +92,7 @@ module.exports.loginUser = async (req, res) => {
     }
 }
 
-module.exports.logout = (req,res)=>{
+module.exports.logout = (req, res) => {
     res.clearCookie('userData');
     return res.redirect('/login');
 }
@@ -185,7 +185,12 @@ module.exports.updateAdmin = async (req, res) => {
             uname: req.body.uname,
             email: req.body.email,
             mobile: req.body.mobile,
+            dob: req.body.dob,
+            gender: req.body.gender,
+            hobby: req.body.hobby,
             city: req.body.city,
+            role: req.body.role,
+            address: req.body.address,
             avatar: avatar
         });
 
